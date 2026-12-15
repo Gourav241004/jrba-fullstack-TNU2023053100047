@@ -1,4 +1,8 @@
-const API = `http://${window.location.hostname || 'localhost'}:5000/api`;
+const apiOrigin = window.location.protocol === 'file:'
+  || (window.location.port && window.location.port !== '5000')
+  ? `http://${window.location.hostname || 'localhost'}:5000`
+  : window.location.origin;
+const API = `${apiOrigin}/api`;
 let technicians = [];
 let studentComplaints = [];
 let progressReturnFocus = null;

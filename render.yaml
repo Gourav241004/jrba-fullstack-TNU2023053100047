@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: smart-complaint-tracking
+    runtime: node
+    buildCommand: cd Backend && npm ci
+    startCommand: cd Backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_HOST
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_SSL
+        value: "false"
