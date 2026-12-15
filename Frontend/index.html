@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hostel Complaint Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="landing-page">
+  <header id="landingHeader" class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="#" aria-label="HostelCare home">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span class="brand-name">HOSTEL<span>CARE</span><small>COMPLAINT PORTAL</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#howItWorks">How it works</a>
+        <a href="#services">Services</a>
+        <button id="navSignIn" class="nav-login" type="button">Sign in</button>
+      </nav>
+    </div>
+  </header>
+
+  <header id="appHeader" class="app-header hidden">
+    <h1>Hostel Complaint Portal</h1>
+    <div class="account-bar">
+      <span id="activeUser"></span>
+      <button id="logoutButton" class="button-secondary" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main id="appMain" class="landing-main">
+    <div id="homeError" class="home-error" role="alert" hidden></div>
+
+    <div id="landingView">
+      <section class="landing-hero">
+        <div class="hero-copy">
+          <p class="hero-eyebrow"><span></span> HOSTEL SERVICES, MADE SIMPLE</p>
+          <h1>Better living starts with <span>issues taken care of.</span></h1>
+          <p class="hero-description">
+            Report a hostel issue, follow its progress, and know when it is resolved.
+            One clear place for students, wardens, and technicians.
+          </p>
+          <div class="hero-actions">
+            <button id="heroSignIn" class="hero-button" type="button">
+              Raise a complaint <span aria-hidden="true">→</span>
+            </button>
+            <a class="hero-secondary" href="#howItWorks">See how it works</a>
+          </div>
+          <p class="hero-note"><span aria-hidden="true">✓</span> Clear updates from report to resolution</p>
+        </div>
+
+        <div class="hero-art" aria-label="Example complaint progress card">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-spark spark-one"></div>
+          <div class="art-spark spark-two"></div>
+          <div class="request-card">
+            <div class="request-card-header">
+              <span class="request-icon" aria-hidden="true">H</span>
+              <span>Maintenance request</span>
+              <span class="request-menu" aria-hidden="true">•••</span>
+            </div>
+            <div class="request-room">Room A-101</div>
+            <p class="request-category">Electrical · Fan regulator</p>
+            <div class="request-status"><span></span> Technician assigned</div>
+            <div class="request-divider"></div>
+            <div class="request-progress"><span></span></div>
+            <div class="request-updated"><span>Request #1048</span><span>Updated today</span></div>
+          </div>
+          <div class="resolved-card">
+            <span class="resolved-check" aria-hidden="true">✓</span>
+            <span><strong>Issue resolved</strong><small>Student notified</small></span>
+          </div>
+          <div class="art-caption">A smoother stay, one fix at a time.</div>
+        </div>
+      </section>
+
+      <section id="howItWorks" class="steps-section">
+        <div class="section-heading">
+          <p class="hero-eyebrow">SIMPLE FROM THE START</p>
+          <h2>One request. A clear path to fixed.</h2>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Tell us what needs attention</h3>
+            <p>Choose a category and describe the issue in your room or hostel.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <h3>Your warden coordinates</h3>
+            <p>The request is reviewed and assigned to the right technician.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Follow it through</h3>
+            <p>Check progress and see the update when the work is complete.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="services" class="services-strip">
+        <span>Electrical</span><span>Plumbing</span><span>Furniture</span><span>Internet</span><span>Cleaning</span>
+      </section>
+    </div>
+
+    <section id="loginView" class="login-shell hidden" aria-labelledby="loginTitle">
+      <button id="backHome" class="back-home" type="button">← Back to home</button>
+      <form id="loginForm" class="login-card">
+        <p class="eyebrow"></p>
+        <h2 id="loginTitle">Sign in to continue</h2>
+        <p class="login-intro">Use the email address registered with your hostel account.</p>
+
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="username" required />
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+
+        <p id="loginError" class="error-message" role="alert" hidden></p>
+        <button id="loginButton" class="login-button" type="submit">Sign in</button>
+        <p class="login-help"></p>
+      </form>
+    </section>
+
+    <section id="dashboardView" class="dashboard hidden" aria-label="Complaint dashboard">
+      <p id="dashboardError" class="error-message" role="alert" hidden></p>
+
+      <section id="studentView" class="panel hidden">
+        <div id="studentDashboardContent">
+          <h2>Raise a New Complaint</h2>
+          <form id="complaintForm" class="form-grid">
+            <input type="text" id="roomNumber" placeholder="Room Number (e.g., A-101)" required />
+            <select id="category" required>
+              <option value="Electrical">Electrical</option>
+              <option value="Plumbing">Plumbing</option>
+              <option value="Furniture">Furniture</option>
+              <option value="Internet">Internet</option>
+              <option value="Cleaning">Cleaning</option>
+            </select>
+            <textarea id="description" placeholder="Describe the issue..." required></textarea>
+            <button type="submit">Submit Complaint</button>
+          </form>
+
+          <h2>My Complaints</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th><th>Room</th><th>Category</th><th>Description</th><th>Status</th><th>Remarks</th>
+                  <th class="progress-column-heading"><span class="visually-hidden">Progress</span></th>
+                </tr>
+              </thead>
+              <tbody id="studentTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <section id="complaintProgressView" class="complaint-progress-view hidden" aria-labelledby="progressTitle">
+          <button id="backToComplaints" class="progress-back" type="button">
+            <span aria-hidden="true">←</span> Back to complaints
+          </button>
+          <div class="progress-page-heading">
+            <p class="progress-kicker">COMPLAINT PROGRESS</p>
+            <h2 id="progressTitle">Complaint progress</h2>
+            <p id="progressSummary" class="progress-summary"></p>
+          </div>
+          <ol id="progressTimeline" class="progress-timeline"></ol>
+        </section>
+      </section>
+
+      <section id="wardenView" class="panel hidden">
+        <h2>Warden Dashboard — All Complaints</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Student</th><th>Room</th><th>Category</th><th>Issue</th><th>Status</th><th>Assign Technician</th></tr>
+            </thead>
+            <tbody id="wardenTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="technicianView" class="panel hidden">
+        <h2>Technician Dashboard — Assigned Tasks</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Room</th><th>Category</th><th>Issue</th><th>Status</th><th>Remarks &amp; Action</th></tr>
+            </thead>
+            <tbody id="techTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
